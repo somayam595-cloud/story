@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مولّد الاستراتيجيات التعليمية والأهداف والبرومبت</title>
+
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --secondary: #2563eb;
+      --bg: #f4fbfb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #dbeafe;
+      --soft-blue: #eff6ff;
+      --soft-green: #ecfdf5;
+      --danger: #ef4444;
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: "Tahoma", "Arial", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: linear-gradient(135deg, #eff6ff, #ecfdf5);
+      color: var(--text);
+      line-height: 1.8;
+    }
+
+    header {
+      padding: 50px 20px;
+      text-align: center;
+      background:
+        radial-gradient(circle at top right, rgba(37, 99, 235, 0.18), transparent 35%),
+        radial-gradient(circle at bottom left, rgba(15, 118, 110, 0.18), transparent 35%);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 34px;
+      color: var(--primary-dark);
+    }
+
+    header p {
+      max-width: 800px;
+      margin: 15px auto 0;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .container {
+      width: min(1150px, 94%);
+      margin: auto;
+      padding: 30px 0 60px;
+    }
+
+    .hero-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+      margin-bottom: 30px;
+    }
+
+    .feature-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.07);
+    }
+
+    .feature-card .icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: var(--soft-green);
+      color: var(--primary);
+      font-size: 24px;
+      margin-bottom: 12px;
+    }
+
+    .feature-card h3 {
+      margin: 0 0 8px;
+      color: var(--primary-dark);
+    }
+
+    .feature-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .builder {
+      background: rgba(255,255,255,0.9);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 28px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.10);
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .section-title span {
+      background: var(--secondary);
+      color: white;
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      font-weight: bold;
+    }
+
+    .section-title h2 {
+      margin: 0;
+      color: var(--primary-dark);
+      font-size: 25px;
+    }
+
+    form {
+      display: grid;
+      gap: 18px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    label {
+      font-weight: bold;
+      color: #334155;
+      display: block;
+      margin-bottom: 7px;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      background: #fff;
+      font-size: 15px;
+      color: var(--text);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.13);
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+      cursor: text;
+    }
+
+    .checkbox-group {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+      background: var(--soft-blue);
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    .check-item {
+      background: white;
+      padding: 12px;
+      border-radius: 14px;
+      border: 1px solid #dbeafe;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      font-size: 14px;
+    }
+
+    .check-item input {
+      width: auto;
+      margin-top: 7px;
+      cursor: pointer;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    button {
+      border: none;
+      cursor: pointer;
+      border-radius: 14px;
+      padding: 13px 22px;
+      font-size: 16px;
+      font-weight: bold;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); }
+
+    .btn-secondary { background: var(--secondary); color: white; }
+    .btn-secondary:hover { background: #1d4ed8; transform: translateY(-2px); }
+
+    .btn-success { background: #059669; color: white; }
+    .btn-success:hover { background: #047857; transform: translateY(-2px); }
+
+    .btn-light { background: #e5e7eb; color: #111827; }
+    .btn-light:hover { background: #d1d5db; }
+
+    .output {
+      margin-top: 28px;
+      background: #0f172a;
+      color: #e5e7eb;
+      border-radius: 22px;
+      padding: 22px;
+      display: none;
+    }
+
+    .output h3 { color: white; margin-top: 0; }
+
+    pre {
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      font-size: 15px;
+      background: #111827;
+      padding: 18px;
+      border-radius: 16px;
+      border: 1px solid #334155;
+      direction: rtl;
+      text-align: right;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      padding: 24px;
+      font-size: 14px;
+    }
+
+    .auto-save-indicator {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      background: var(--primary);
+      color: white;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 14px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.3);
+      z-index: 1000;
+    }
+
+    .auto-save-indicator.show { opacity: 1; }
+
+    @media print {
+      header, .hero-cards, .buttons, footer, .auto-save-indicator { display: none; }
+      body { background: white; }
+      .builder, .output { box-shadow: none; border: none; }
+      .output { display: block !important; background: white; color: black; }
+      pre { background: white; color: black; border: 1px solid #ccc; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>مولّد الاستراتيجيات التعليمية والأهداف والبرومبت</h1>
+    <p>
+      صفحة تفاعلية تساعد المعلمة على إعداد وصف احترافي لورقة عمل أو إنفوجرافيك تعليمي
+      حسب المرحلة والمادة والدرس والاستراتيجية والأهداف.
+    </p>
+  </header>
+
+  <main class="container">
+
+    <section class="hero-cards">
+      <div class="feature-card">
+        <div class="icon">🎯</div>
+        <h3>تحديد الأهداف</h3>
+        <p>اختيار أهداف تعليمية مناسبة للدرس والمرحلة الدراسية.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="icon">🧩</div>
+        <h3>اختيار الاستراتيجية</h3>
+        <p>قوائم منظمة تعطي عنوانًا جاهزًا ومنسقًا تلقائيًا.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="icon">🖼️</div>
+        <h3>برومبت جاهز للتصميم</h3>
+        <p>إخراج برومبت عربي واضح لإنشاء صورة أو ورقة تعليمية.</p>
+      </div>
+    </section>
+
+    <section class="builder" id="builder">
+      <div class="section-title">
+        <span>1</span>
+        <h2>بيانات التصميم التعليمي</h2>
+      </div>
+
+      <form id="promptForm">
+
+        <div class="grid">
+          <div>
+            <label for="stage">المرحلة الدراسية</label>
+            <select id="stage" onchange="updateSubjects()">
+              <option value="">-- اختر المرحلة الدراسية --</option>
+              <optgroup label="🟢 المرحلة الابتدائية">
+                <option>الصف الأول الابتدائي</option>
+                <option>الصف الثاني الابتدائي</option>
+                <option>الصف الثالث الابتدائي</option>
+                <option>الصف الرابع الابتدائي</option>
+                <option>الصف الخامس الابتدائي</option>
+                <option>الصف السادس الابتدائي</option>
+              </optgroup>
+              <optgroup label="🔵 المرحلة المتوسطة">
+                <option>الصف الأول المتوسط</option>
+                <option>الصف الثاني المتوسط</option>
+                <option>الصف الثالث المتوسط</option>
+              </optgroup>
+              <optgroup label="🟣 المرحلة الثانوية">
+                <option>الصف الأول الثانوي</option>
+                <option>الصف الثاني الثانوي</option>
+                <option>الصف الثالث الثانوي</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <div>
+            <label for="subject">المادة</label>
+            <select id="subject">
+              <option value="">-- اختر المادة --</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="semester">الفصل الدراسي</label>
+            <select id="semester">
+              <option value="">-- اختر الفصل الدراسي --</option>
+              <option>الفصل الدراسي الأول</option>
+              <option>الفصل الدراسي الثاني</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="colors">مجموعة الألوان</label>
+            <select id="colors">
+              <option value="">-- اختر تنسيق الألوان --</option>
+              <option>أزرق وأخضر ودرجات بيضاء هادئة</option>
+              <option>بنفسجي وأرجواني مع رمادي فاتح</option>
+              <option>برتقالي وذهبي مع كريمي دافئ</option>
+              <option>وردي وأحمر مرجاني مع أبيض</option>
+              <option>أزرق ملكي وذهبي مع رمادي غامق</option>
+              <option>أخضر زيتوني وبيج مع خشبي طبيعي</option>
+              <option>أسود وأبيض مع لون مميز واحد (أحمر أو أزرق)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="style">أسلوب الصور والأيقونات</label>
+            <select id="style">
+              <option value="">-- اختر أسلوب التصميم --</option>
+              <optgroup label="📐 عام ومناسب لمعظم المواد">
+                <option>أيقونات تعليمية مسطحة وبسيطة (Flat Design)</option>
+                <option>رسومات كاريكاتيرية تعليمية مناسبة للأطفال</option>
+                <option>أشكال هندسية نظيفة ومساحات واسعة</option>
+              </optgroup>
+              <optgroup label="🔬 العلوم والرياضيات">
+                <option>رسوم توضيحية علمية دقيقة وبسيطة</option>
+                <option>مخططات ورسوم بيانية تفاعلية</option>
+              </optgroup>
+              <optgroup label="🌍 الدراسات الاجتماعية والتاريخ">
+                <option>خرائط مبسطة وأيقونات تاريخية</option>
+                <option>رسوم تعبيرية عن الأماكن والمعالم</option>
+              </optgroup>
+              <optgroup label="📖 اللغة العربية والقرآن">
+                <option>زخارف إسلامية بسيطة وأقلام وكتب</option>
+                <option>خط عربي جميل مع أيقونات ثقافية</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <div>
+            <label for="strategy">عنوان الاستراتيجية</label>
+            <select id="strategy">
+              <option value="">-- اختر الاستراتيجية المناسبة --</option>
+              <optgroup label="⚖️ المقارنة والتصنيف">
+                <option>استراتيجية ميزان المقارنة</option>
+                <option>استراتيجية جدولة المفاهيم (KWL)</option>
+                <option>استراتيجية التصنيف والفرز</option>
+              </optgroup>
+              <optgroup label="🧠 التفكير العليا">
+                <option>استراتيجية العصف الذهني</option>
+                <option>استراتيجية خرائط المفاهيم الذهنية</option>
+                <option>استراتيجية حل المشكلات خطوة بخطوة</option>
+                <option>استراتيجية السؤال والجواب التفاعلي</option>
+              </optgroup>
+              <optgroup label="👥 التعلم النشط والتعاوني">
+                <option>استراتيجية Think-Pair-Share (فكّر، زاوج، شارك)</option>
+                <option>استراتيجية اللغز التعليمي (Jigsaw)</option>
+                <option>استراتيجية الأدوار والتمثيل التعليمي</option>
+              </optgroup>
+              <optgroup label="🎯 التلخيص والتطبيق">
+                <option>استراتيجية الملخص المرئي (إنفوجرافيك مصغر)</option>
+                <option>استراتيجية ربط التعلم بالحياة الواقعية</option>
+                <option>استراتيجية التلخيص الذاتي بثلاث نقاط</option>
+              </optgroup>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div>
+            <label for="unit">الوحدة</label>
+            <input id="unit" placeholder="مثال: الوحدة الأولى: المواطنة والمسؤولية" />
+          </div>
+
+          <div>
+            <label for="lesson">موضوع الدرس</label>
+            <input id="lesson" placeholder="مثال: الهوية الوطنية" />
+          </div>
+        </div>
+
+        <div>
+          <label>أهداف الدرس المختارة</label>
+          <div class="checkbox-group">
+            <label class="check-item"><input type="checkbox" value="أن تتعرف الطالبة على المفهوم الرئيس للدرس."> أن تتعرف الطالبة على المفهوم الرئيس للدرس.</label>
+            <label class="check-item"><input type="checkbox" value="أن تفسر الطالبة المصطلحات الجديدة بأسلوبها."> أن تفسر الطالبة المصطلحات الجديدة بأسلوبها.</label>
+            <label class="check-item"><input type="checkbox" value="أن تستنتج الطالبة موضوع الدرس من خلال شواهد أو صور."> أن تستنتج الطالبة موضوع الدرس من خلال شواهد أو صور.</label>
+            <label class="check-item"><input type="checkbox" value="أن تقارن الطالبة بين مفهومين أو موقفين داخل الدرس."> أن تقارن الطالبة بين مفهومين أو موقفين داخل الدرس.</label>
+            <label class="check-item"><input type="checkbox" value="أن تصنف الطالبة المعلومات الرئيسة والفرعية في الدرس."> أن تصنف الطالبة المعلومات الرئيسة والفرعية في الدرس.</label>
+            <label class="check-item"><input type="checkbox" value="أن تطبق الطالبة ما تعلمته في موقف حياتي."> أن تطبق الطالبة ما تعلمته في موقف حياتي.</label>
+          </div>
+        </div>
+
+        <div>
+          <label for="idea">فكرة الاستراتيجية</label>
+          <textarea id="idea" placeholder="اكتبي فكرة الاستراتيجية، مثل: تنظم المقارنة بين مفهومين من خلال ميزان بصري يساعد الطالبات على الملاحظة والاستنتاج."></textarea>
+        </div>
+
+        <div>
+          <label for="extra">تعليمات إضافية للتصميم</label>
+          <textarea id="extra" placeholder="مثال: يجب أن تكون الورقة مفرغة، قابلة للطباعة، وبها مساحات للكتابة داخل الحصة."></textarea>
+        </div>
+
+        <div class="buttons">
+          <button type="button" class="btn-primary" onclick="generatePrompt()">توليد البرومبت</button>
+          <button type="button" class="btn-secondary" onclick="copyPrompt()">نسخ البرومبت</button>
+          <button type="button" class="btn-success" onclick="exportPrompt()">تصدير كملف</button>
+          <button type="button" class="btn-light" onclick="clearForm()">مسح البيانات</button>
+          <button type="button" class="btn-light" onclick="window.print()">طباعة</button>
+        </div>
+
+      </form>
+
+      <div class="output" id="outputBox">
+        <h3>البرومبت الناتج</h3>
+        <pre id="result"></pre>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>صفحة تعليمية قابلة للتعديل والاستخدام في إعداد أوراق العمل والإنفوجرافيك.</footer>
+  <div class="auto-save-indicator" id="saveIndicator">✅ تم الحفظ تلقائياً</div>
+
+  <script>
+    const subjectsByStage = {
+      "الصف الأول الابتدائي": ["القرآن الكريم", "التفسير", "الحديث", "الفقه", "التوحيد", "اللغة العربية", "الرياضيات", "العلوم", "الدراسات الاجتماعية", "اللغة الإنجليزية", "التربية الفنية", "التربية البدنية"],
+      "الصف الثاني الابتدائي": ["القرآن الكريم", "التفسير", "الحديث", "الفقه", "التوحيد", "اللغة العربية", "الرياضيات", "العلوم", "الدراسات الاجتماعية", "اللغة الإنجليزية", "التربية الفنية", "التربية البدنية"],
+      "الصف الثالث الابتدائي": ["القرآن الكريم", "التفسير", "الحديث", "الفقه", "التوحيد", "اللغة العربية", "الرياضيات", "العلوم", "الدراسات الاجتماعية", "اللغة الإنجليزية", "التربية الفنية", "التربية البدنية"],
+      "الصف الرابع الابتدائي": ["القرآن الكريم", "التفسير", "الحديث", "الفقه", "التوحيد", "اللغة العربية", "الرياضيات", "العلوم", "الدراسات الاجتماعية", "اللغة الإنجليزية", "التربية الفنية", "التربية البدنية"],
+      "الصف الخامس الابتدائي": ["القرآن الكريم", "التفسير", "الحديث", "الفقه", "التوحيد", "اللغة العربية", "الرياضيات", "العلوم", "الدراسات الاجتماعية", "اللغة الإنجليزية", "التربية الفنية", "التربية البدنية"],
+      "الصف السادس الابتدائي": ["القرآن الكريم", "التفسير", "الحديث", "الفقه", "التوحيد", "اللغة العربية", "الرياضيات", "العلوم", "الدراسات الاجتماعية", "اللغة الإنجليزية", "التربية الفنية", "التربية البدنية"],
+      "الصف الأول المتوسط": ["القرآن الكريم", "التفسير", "الحديث", "الفقه", "التوحيد", "اللغة العربية", "الرياضيات", "العلوم", "الدراسات الاجتماعية", "اللغة الإنجليزية", "الفيزياء", "الكيمياء", "الأحياء", "التربية الفنية"],
+      "الصف الثاني المتوسط": ["القرآن الكريم", "التفسير", "الحديث", "الفقه", "التوحيد", "اللغة العربية", "الرياضيات", "العلوم", "الدراسات الاجتماعية", "اللغة الإنجليزية", "الفيزياء", "الكيمياء", "الأحياء", "التربية الفنية"],
+      "الصف الثالث المتوسط": ["القرآن الكريم", "التفسير", "الحديث", "الفقه", "التوحيد", "اللغة العربية", "الرياضيات", "العلوم", "الدراسات الاجتماعية", "اللغة الإنجليزية", "الفيزياء", "الكيمياء", "الأحياء", "التربية الفنية"],
+      "الصف الأول الثانوي": ["القرآن الكريم", "التفسير", "الحديث", "الفقه", "التوحيد", "اللغة العربية", "الرياضيات", "العلوم", "الدراسات الاجتماعية", "اللغة الإنجليزية", "الفيزياء", "الكيمياء", "الأحياء", "الحاسب الآلي"],
+      "الصف الثاني الثانوي": ["القرآن الكريم", "التفسير", "الحديث", "الفقه", "التوحيد", "اللغة العربية", "الرياضيات", "العلوم", "الدراسات الاجتماعية", "اللغة الإنجليزية", "الفيزياء", "الكيمياء", "الأحياء", "الحاسب الآلي"],
+      "الصف الثالث الثانوي": ["القرآن الكريم", "التفسير", "الحديث", "الفقه", "التوحيد", "اللغة العربية", "الرياضيات", "العلوم", "الدراسات الاجتماعية", "اللغة الإنجليزية", "الفيزياء", "الكيمياء", "الأحياء", "الحاسب الآلي"]
+    };
+
+    function updateSubjects() {
+      const stage = document.getElementById("stage").value;
+      const subjectSelect = document.getElementById("subject");
+      subjectSelect.innerHTML = '<option value="">-- اختر المادة --</option>';
+      if (stage && subjectsByStage[stage]) {
+        subjectsByStage[stage].forEach(subject => {
+          const opt = document.createElement("option");
+          opt.value = subject;
+          opt.textContent = subject;
+          subjectSelect.appendChild(opt);
+        });
+      }
+      saveToLocalStorage();
+    }
+
+    function getValue(id) { return document.getElementById(id).value.trim(); }
+
+    function generatePrompt() {
+      const selectedObjectives = Array.from(document.querySelectorAll('.checkbox-group input:checked'))
+        .map(item => "، " + item.value).join("\n");
+
+      const prompt = `صمّم صورة إنفوجرافيك تعليمية مفرغة قابلة للطباعة والاستخدام أثناء الحصة.
+
+المقاس: ${getValue("size") || "تصميم A4 عمودي مناسب للطباعة"}.
+اتجاه التصميم: ${getValue("direction") || "عربي من اليمين إلى اليسار RTL"}.
+الألوان: ${getValue("colors") || "أزرق وأخضر ودرجات بيضاء هادئة"}.
+أسلوب الصور والأيقونات: ${getValue("style") || "أيقونات تعليمية مسطحة وبسيطة"}.
+المرحلة الدراسية: ${getValue("stage")}.
+المادة: ${getValue("subject")}.
+الفصل الدراسي: ${getValue("semester")}.
+الوحدة: ${getValue("unit")}.
+موضوع الدرس: ${getValue("lesson")}.
+عنوان الاستراتيجية: ${getValue("strategy")}.
+
+اسم الاستراتيجية يجب أن يظهر بوضوح في أعلى ورقة العمل وفي وصف الصورة.
+
+أهداف الدرس المختارة:
+${selectedObjectives || "لم يتم اختيار أهداف بعد."}
+
+فكرة الاستراتيجية:
+${getValue("idea") || "تنظم المحتوى بشكل مرئي يساعد الطالبات على الفهم والاستنتاج."}
+
+تعليمات إضافية:
+${getValue("extra") || "تصميم منظم، واضح، بسيط، مناسب للطالبات، ويحتوي على مساحات فارغة للكتابة."}
+
+متطلبات التصميم:
+- استخدام تنسيق عربي من اليمين إلى اليسار.
+- جعل العنوان واضحًا في أعلى الصفحة.
+- إضافة أيقونات تعليمية بسيطة وغير مزدحمة.
+- ترك مساحات فارغة للكتابة داخل النشاط.
+- مراعاة أن يكون التصميم مناسبًا للطباعة بالألوان الهادئة.
+- عدم وضع إجابات جاهزة داخل الورقة.
+- تصميم احترافي مناسب للمرحلة الدراسية.`.trim();
+
+      document.getElementById("result").textContent = prompt;
+      document.getElementById("outputBox").style.display = "block";
+    }
+
+    function copyPrompt() {
+      const text = document.getElementById("result").textContent;
+      if (!text.trim()) { alert("يرجى توليد البرومبت أولًا."); return; }
+      navigator.clipboard.writeText(text).then(() => alert("✅ تم نسخ البرومبت بنجاح."));
+    }
+
+    function exportPrompt() {
+      const text = document.getElementById("result").textContent;
+      if (!text.trim()) { alert("يرجى توليد البرومبت أولًا."); return; }
+      const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'البرومبت_التعليمي.txt';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function clearForm() {
+      if (confirm("هل أنتِ متأكدة من مسح جميع البيانات؟")) {
+        document.getElementById("promptForm").reset();
+        document.getElementById("subject").innerHTML = '<option value="">-- اختر المادة --</option>';
+        document.getElementById("result").textContent = "";
+        document.getElementById("outputBox").style.display = "none";
+        localStorage.removeItem("educationalPromptData");
+      }
+    }
+
+    function saveToLocalStorage() {
+      const data = {
+        stage: getValue("stage"), subject: getValue("subject"), size: getValue("size"),
+        direction: getValue("direction"), colors: getValue("colors"), style: getValue("style"),
+        semester: getValue("semester"), unit: getValue("unit"), lesson: getValue("lesson"),
+        strategy: getValue("strategy"),
+        objectives: Array.from(document.querySelectorAll('.checkbox-group input:checked')).map(cb => cb.value),
+        idea: getValue("idea"), extra: getValue("extra")
+      };
+      localStorage.setItem("educationalPromptData", JSON.stringify(data));
+      showSaveIndicator();
+    }
+
+    function loadFromLocalStorage() {
+      const saved = localStorage.getItem("educationalPromptData");
+      if (saved) {
+        const data = JSON.parse(saved);
+        document.getElementById("stage").value = data.stage || "";
+        updateSubjects();
+        setTimeout(() => {
+          document.getElementById("subject").value = data.subject || "";
+          document.getElementById("semester").value = data.semester || "";
+          document.getElementById("colors").value = data.colors || "";
+          document.getElementById("style").value = data.style || "";
+          document.getElementById("strategy").value = data.strategy || "";
+          document.getElementById("unit").value = data.unit || "";
+          document.getElementById("lesson").value = data.lesson || "";
+          document.getElementById("idea").value = data.idea || "";
+          document.getElementById("extra").value = data.extra || "";
+          if (data.objectives && data.objectives.length > 0) {
+            document.querySelectorAll('.checkbox-group input').forEach(cb => {
+              if (data.objectives.includes(cb.value)) cb.checked = true;
+            });
+          }
+        }, 100);
+      }
+    }
+
+    function showSaveIndicator() {
+      const indicator = document.getElementById("saveIndicator");
+      indicator.classList.add("show");
+      setTimeout(() => indicator.classList.remove("show"), 2000);
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      loadFromLocalStorage();
+      const inputs = document.querySelectorAll("input, select, textarea");
+      inputs.forEach(input => {
+        input.addEventListener("change", saveToLocalStorage);
+        input.addEventListener("input", saveToLocalStorage);
+      });
+    });
+  </script>
+</body>
+</html>
